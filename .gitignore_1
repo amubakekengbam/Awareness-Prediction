@@ -1,0 +1,19 @@
+# Dataset (not shared in the repository)
+*.csv
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Saved outputs
+Kekengbam_outputs/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
