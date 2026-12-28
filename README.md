@@ -1,12 +1,14 @@
-# CS5079 Applied AI – Assessment 2, Task 2: Situation Awareness Prediction
+# Driver Situation Awareness Prediction
 
-Group coursework for CS5079 Applied Artificial Intelligence (University of Aberdeen). The notebook predicts a driver's situation awareness (SA) score when taking back control from an automated car. It compares two gradient-boosting models (Task A) and explains their predictions with SHAP (Task B).
+Predicting how well drivers understand their surroundings (situation awareness, SA) when they take back control from an automated car, using driver, scenario and eye-tracking data. The project compares two gradient-boosting models, LightGBM and XGBoost, and explains their predictions with SHAP.
+
+This is a three-person group project; see [Contributors](#contributors) for who built which part.
 
 ## Repository contents
 
 | File | Description |
 |---|---|
-| `Task2-Code-AS.ipynb` | Full notebook: data preparation, EDA, LightGBM, XGBoost, the experiments, Ridge regression and SHAP |
+| `Task2-Code-AS.ipynb` | Full notebook: data preparation, EDA, LightGBM, XGBoost, experiments, Ridge regression and SHAP |
 | `README.md` | This file |
 | `requirements.txt` | Python libraries needed to run the notebook |
 | `.gitignore` | Keeps the dataset and temporary files out of the repository |
@@ -24,25 +26,19 @@ The dataset (`SAdata_allMeasures.csv`) is not included. Place it in the same fol
 
 All models are scored on the same 10-fold cross-validation split (`KFold`, shuffled, `random_state=2026`). Each fold trains on 948–949 events and tests on 105–106. One shared `evaluate_cv()` function reports RMSE, MAE, R², training time and prediction time for every model.
 
-### Task A – Gradient boosting
+### Gradient boosting
 
-| Part | Contents |
-|---|---|
-| A1.1 | Data import, 10-fold setup, LightGBM baseline and 40-trial random search |
-| A1.2 | XGBoost baseline and 40-trial random search over the same folds |
-| A2 | Training and test loss curves per boosting round at four learning rates (0.01, 0.05, 0.1, 0.3) |
-| A3 | Experiments on tree depth (1–10) and growth strategy (level-wise vs leaf-wise), and the XGBoost vs LightGBM comparison |
+- LightGBM and XGBoost baselines, each tuned with a 40-trial random search over the same folds
+- Training and test loss curves per boosting round at four learning rates (0.01, 0.05, 0.1, 0.3)
+- Experiments on tree depth (1–10) and tree growth strategy (level-wise vs leaf-wise)
 
-### Task B – Explaining predictions with SHAP
+### Explaining the predictions
 
-| Part | Contents |
-|---|---|
-| 2.2 | EDA: target distribution, feature skew, Pearson and Spearman correlations |
-| 2.4 | Pre-processing: `log1p` and `RobustScaler` on skewed features (non-tree model only) |
-| 2.5 | Tuned LightGBM and tuned Ridge regression |
-| 2.6 | Out-of-fold SHAP using the 10 fold models (`TreeExplainer` for LightGBM, `LinearExplainer` for Ridge) |
-| 2.7 | Most influential features (beeswarm plots) |
-| 2.8 | Comparison of the LightGBM and Ridge explanations |
+- Exploratory analysis: target distribution, feature skew, Pearson and Spearman correlations
+- Pre-processing: `log1p` and `RobustScaler` on skewed features (non-tree model only)
+- Tuned Ridge regression as a linear comparison
+- Out-of-fold SHAP using the 10 fold models (`TreeExplainer` for LightGBM, `LinearExplainer` for Ridge)
+- Most influential features and a comparison of the LightGBM and Ridge explanations
 
 ## Results (mean over the 10 test folds)
 
@@ -71,13 +67,13 @@ After tuning, the two boosting models are equally accurate, and both beat the me
 
 Running the whole notebook takes a few minutes; the random searches and the learning-rate experiment are the slowest parts.
 
-## Team
+## Contributors
 
-| Person | Responsibility |
+| Name | Contribution |
 |---|---|
-| Abdurraafi | Data import, cross-validation, LightGBM, EDA and pre-processing (A1.1, 2.1, 2.2, 2.4, 2.5) |
-| Deepak Singh Kekengbam | XGBoost, training curves, depth and growth experiments, XGBoost vs LightGBM comparison (A1.2, A2, A3) |
-| Salah | Ridge regression and SHAP explanations (2.3, 2.6, 2.7, 2.8) |
+| Abdurraafi | Data import, cross-validation, LightGBM, EDA and pre-processing |
+| Deepak Singh Kekengbam | XGBoost, training curves, depth and growth experiments, XGBoost vs LightGBM comparison |
+| Salah | Ridge regression and SHAP explanations |
 
 ## Libraries and references
 
